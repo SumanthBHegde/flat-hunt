@@ -1,0 +1,17 @@
+{
+  "name": "Flat hunt",
+  "short_name": "Flat hunt",
+  "description": "Track the streets you have covered and the to-let boards you found.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3fae",
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

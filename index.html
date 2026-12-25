@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flat hunt</title>
+<meta name="description" content="Track the streets you have covered and the to-let boards you found while looking for a flat.">
+<meta name="theme-color" content="#1b3fae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="map-view">
+    <div id="map" aria-label="Map of covered streets and to-let boards"></div>
+    <div id="top">
+      <div id="banner" role="status" hidden></div>
+      <div id="viewing" hidden><span></span><button id="view-close">Back to today</button></div>
+      <button id="key" aria-pressed="true"><i class="ln today"></i>Today <i class="ln past"></i>Earlier <b id="key-act">Hide</b></button>
+    </div>
+    <button id="centre" hidden>Centre on me</button>
+    <div id="mover" hidden><i></i><div><button id="move-no">Cancel</button><button id="move-ok">Put the board here</button></div></div>
+  </section>
+  <section id="log-view" class="page" hidden></section>
+  <section id="flats-view" class="page" hidden></section>
+</main>
+
+<div id="dock">
+  <div id="stats"><strong id="stat-main"></strong><span id="stat-sub"></span><button id="lock" hidden>Pocket mode</button></div>
+  <div id="acts"><button id="track">Start tracking</button><button id="save">Save board</button></div>
+</div>
+
+<nav>
+  <button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.500zM9 4v13M15 6.500v13"/></svg>Map</button>
+  <button data-v="log"><svg viewBox="0 0 24 24"><path d="M12 7v5l3.500 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Log</button>
+  <button data-v="flats"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM8 15v6M16 15v6M8 10h8"/></svg>Boards</button>
+</nav>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+
+<div id="dark" hidden>
+  <p id="dark-stat"></p>
+  <p>Still tracking. You feel a buzz on streets already covered today. Do not press the power button, it stops GPS.</p>
+  <button id="unlock"><i></i><span>Hold to unlock</span></button>
+</div>
+
+<script src="leaflet.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
